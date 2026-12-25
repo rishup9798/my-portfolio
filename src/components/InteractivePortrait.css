@@ -1,0 +1,118 @@
+.portrait-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 520px;
+  margin-left: auto;
+}
+
+.portrait-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.65;
+  overflow: hidden;
+  border-radius: 280px 280px 12px 12px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.portrait-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.portrait-grayscale {
+  filter: grayscale(100%) contrast(1.08) brightness(0.92);
+}
+
+.portrait-maroon-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity, mask-image;
+}
+
+.portrait-maroon-img {
+  filter: grayscale(100%) sepia(0.55) hue-rotate(308deg) saturate(1.9) contrast(1.08) brightness(0.86);
+}
+
+.portrait-maroon-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(104, 28, 48, 0.34) 0%,
+    rgba(139, 48, 72, 0.42) 55%,
+    rgba(68, 16, 30, 0.5) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+.portrait-blend-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, var(--background) 0%, transparent 26%),
+    linear-gradient(to right, var(--background) 0%, transparent 16%, transparent 84%, var(--background) 100%),
+    radial-gradient(ellipse 88% 85% at 50% 42%, transparent 56%, var(--background) 98%);
+}
+
+.ability-card-trigger {
+  position: absolute;
+  left: 8%;
+  bottom: 14%;
+  z-index: 15;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  transition:
+    transform 0.28s var(--ease-cinematic),
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    box-shadow 0.28s var(--ease-cinematic);
+}
+
+.ability-card-trigger:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: rgba(45, 36, 39, 0.86);
+  border-color: rgba(198, 166, 106, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.ability-card-trigger:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.ability-card-trigger:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .portrait-stage {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .ability-card-trigger {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 8%;
+  }
+  .ability-card-trigger:hover {
+    transform: translateX(-50%) translateY(-3px);
+  }
+}

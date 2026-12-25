@@ -1,0 +1,268 @@
+.contact-section {
+  position: relative;
+  padding: 7rem 2.5rem 5.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.contact-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.contact-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  margin-bottom: 1.2rem;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8fb889;
+  box-shadow: 0 0 10px rgba(143, 184, 137, 0.65);
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.4vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 1.04;
+  color: var(--text-primary);
+  margin-bottom: 1.35rem;
+}
+
+.contact-subline {
+  display: block;
+  color: rgba(170, 163, 160, 0.65);
+}
+
+.contact-support {
+  max-width: 540px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.contact-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+/* Multi-step Glassmorphism Contact Flow */
+.contact-flow-card {
+  margin-top: 2.75rem;
+  max-width: 760px;
+  border-radius: 24px;
+  padding: 2rem;
+  animation: flowReveal 0.4s var(--ease-cinematic) both;
+}
+
+.flow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.6rem;
+}
+
+.flow-step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.flow-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.flow-dot {
+  width: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background-color 0.3s ease;
+}
+
+.flow-dot.is-filled {
+  background: var(--gold);
+}
+
+.flow-close-link {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.flow-close-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.flow-body {
+  min-height: 150px;
+  animation: flowStepIn 0.32s var(--ease-cinematic) both;
+}
+
+.flow-question {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.15rem;
+}
+
+.flow-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.flow-option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 14px;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.flow-option-btn:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+}
+
+.flow-option-btn.is-selected {
+  background: rgba(198, 166, 106, 0.14);
+  border-color: rgba(198, 166, 106, 0.55);
+  color: var(--text-primary);
+}
+
+.flow-textarea,
+.flow-field input {
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(16, 14, 14, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.flow-textarea:focus,
+.flow-field input:focus {
+  border-color: var(--gold);
+}
+
+.flow-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.flow-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.flow-field span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.flow-summary {
+  margin-top: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.flow-launched-note {
+  margin-top: 0.85rem;
+  font-size: 0.86rem;
+  color: var(--sage);
+}
+
+.flow-launched-note a {
+  text-decoration: underline;
+}
+
+.flow-error {
+  margin-top: 0.85rem;
+  font-size: 0.84rem;
+  color: #e07a8f;
+}
+
+.flow-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@keyframes flowReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flowStepIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .contact-section {
+    padding: 5rem 1.4rem 4rem;
+  }
+  .contact-flow-card {
+    padding: 1.35rem;
+  }
+  .flow-options-grid,
+  .flow-inputs-grid {
+    grid-template-columns: 1fr;
+  }
+}

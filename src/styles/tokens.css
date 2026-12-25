@@ -1,0 +1,27 @@
+:root {
+  --background: #171515;
+  --background-secondary: #1d1a1a;
+  --surface: #211e1e;
+  --surface-elevated: #292424;
+
+  --text-primary: #f0eeeb;
+  --text-secondary: #aaa3a0;
+  --text-muted: #77716f;
+
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-visible: rgba(255, 255, 255, 0.16);
+
+  --maroon: #681c30;
+  --maroon-light: #8b3048;
+
+  --gold: #c6a66a;
+  --sage: #899a85;
+  --navy: #263d60;
+  --plum: #584151;
+
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-door: cubic-bezier(0.32, 0.72, 0, 1);
+}

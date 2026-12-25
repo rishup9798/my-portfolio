@@ -1,0 +1,87 @@
+.door-wall-scene {
+  position: relative;
+  width: 100%;
+  padding-top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.door-wall-header {
+  width: 100%;
+  max-width: 1180px;
+  padding: 0 2rem;
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.door-wall-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--text-primary);
+}
+
+.door-corridor {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.doors-row {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  gap: 2.25rem;
+}
+
+.wall-baseboard {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(180deg, #272323 0%, #171414 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.45);
+}
+
+.wall-floor {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 92px;
+  background:
+    radial-gradient(ellipse 65% 80% at 50% 0%, rgba(198, 166, 106, 0.05) 0%, transparent 70%),
+    linear-gradient(180deg, #121010 0%, #171515 100%);
+}
+
+@media (max-width: 960px) {
+  .doors-row {
+    gap: 1.25rem;
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .door-wall-scene {
+    padding-top: 4rem;
+  }
+  .doors-row {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .wall-baseboard,
+  .wall-floor {
+    display: none;
+  }
+}

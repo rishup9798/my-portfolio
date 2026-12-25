@@ -1,0 +1,286 @@
+.arch-door-slot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  perspective: 1600px;
+  transition: opacity 0.45s ease, transform 0.45s var(--ease-cinematic);
+}
+
+.arch-door-slot.is-dimmed {
+  opacity: 0.14;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+.arch-door-button {
+  position: relative;
+  width: 245px;
+  height: 455px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  outline: none;
+}
+
+.arch-door-button:focus-visible .door-outer-frame {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.door-outer-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 13px 13px 0;
+  border-radius: 130px 130px 2px 2px;
+  background: linear-gradient(180deg, #353030 0%, #242020 55%, #1a1717 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.08),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.7),
+    0 24px 52px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.4s var(--ease-cinematic), box-shadow 0.4s var(--ease-cinematic);
+}
+
+.arch-door-button:hover .door-outer-frame {
+  transform: translateY(-5px);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.12),
+    0 32px 64px rgba(0, 0, 0, 0.75);
+}
+
+.door-interior-void {
+  position: absolute;
+  inset: 13px 13px 0;
+  border-radius: 118px 118px 0 0;
+  box-shadow: inset 0 18px 36px rgba(0, 0, 0, 0.95);
+  z-index: 1;
+}
+
+.door-leaf {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 118px 118px 0 0;
+  z-index: 2;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.78s var(--ease-door), filter 0.35s ease;
+  box-shadow:
+    inset 2px 2px 6px rgba(255, 255, 255, 0.12),
+    inset -4px 0 12px rgba(0, 0, 0, 0.45),
+    6px 0 18px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.arch-door-button:hover .door-leaf {
+  transform: rotateY(-12deg);
+  filter: brightness(1.07);
+}
+
+.arch-door-slot.is-opening .door-leaf {
+  transform: rotateY(-82deg) !important;
+  filter: brightness(0.85);
+}
+
+/* Vertical Fluted Wood Texture */
+.door-fluting {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.22) 2px,
+    rgba(255, 255, 255, 0.05) 2px,
+    rgba(255, 255, 255, 0.05) 5px,
+    transparent 5px,
+    transparent 9px
+  );
+  pointer-events: none;
+}
+
+/* Recessed Architectural Arch Molding */
+.door-recessed-panel {
+  position: absolute;
+  inset: 14px 14px 0;
+  border-radius: 106px 106px 0 0;
+  border: 2px solid rgba(0, 0, 0, 0.32);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.42),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+/* Left Hinges */
+.door-hinge {
+  position: absolute;
+  left: 0;
+  width: 7px;
+  height: 22px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, #5e4b2b, #b69457, #4a3a20);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.hinge-top {
+  top: 26%;
+}
+.hinge-mid {
+  top: 52%;
+}
+.hinge-bot {
+  top: 78%;
+}
+
+/* Brushed Gold Nameplate */
+.door-nameplate {
+  position: absolute;
+  top: 27%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 76%;
+  min-height: 56px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 3px;
+  background: linear-gradient(
+    135deg,
+    #d6bc82 0%,
+    #f0dda9 32%,
+    #b79555 68%,
+    #8d6d34 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.door-nameplate-text {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.28;
+  color: #1c1812;
+  text-transform: uppercase;
+}
+
+.plate-rivet {
+  position: absolute;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: #5b451f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.plate-rivet.tl { top: 4px; left: 4px; }
+.plate-rivet.tr { top: 4px; right: 4px; }
+.plate-rivet.bl { bottom: 4px; left: 4px; }
+.plate-rivet.br { bottom: 4px; right: 4px; }
+
+/* Gold Handle & Keyhole */
+.door-hardware {
+  position: absolute;
+  right: 22px;
+  top: 59%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.door-handle-plate {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5e2ae, #a88645);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.door-lever {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3e0ab 0%, #c6a66a 55%, #7c602e 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+.door-keyhole-plate {
+  width: 12px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e7d196 0%, #9b7a3f 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.door-keyhole-slot {
+  width: 3.5px;
+  height: 9px;
+  border-radius: 2px;
+  background: #171412;
+}
+
+/* Hover Pill */
+.door-hover-pill {
+  position: absolute;
+  left: -18px;
+  top: 40%;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: rgba(240, 238, 235, 0.92);
+  color: #171515;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-cinematic);
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.arch-door-button:hover .door-hover-pill {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.arch-door-slot.is-opening .door-hover-pill {
+  opacity: 0;
+}
+
+@media (max-width: 960px) {
+  .arch-door-button {
+    width: 225px;
+    height: 410px;
+  }
+}
+
+@media (max-width: 640px) {
+  .arch-door-button {
+    width: 240px;
+    height: 420px;
+  }
+  .door-hover-pill {
+    left: 50%;
+    top: auto;
+    bottom: 14px;
+    transform: translateX(-50%);
+    opacity: 0.95;
+  }
+}

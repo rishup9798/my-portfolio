@@ -1,0 +1,215 @@
+.calendar-stage {
+  position: relative;
+  width: min(500px, 100%);
+  margin: 0.75rem 0 1.85rem;
+  perspective: 1250px;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.calendar-stage:focus-visible .calendar-page-base {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.calendar-desk {
+  position: relative;
+  width: 100%;
+  height: 118px;
+  transform: rotate(-1.35deg);
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-cinematic);
+}
+
+.calendar-stage:hover .calendar-desk {
+  transform: rotate(-0.6deg) translateY(-2px);
+}
+
+/* Spiral Binding Rings */
+.calendar-rings {
+  position: absolute;
+  top: -15px;
+  left: 16px;
+  right: 16px;
+  height: 26px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.calendar-ring-unit {
+  position: relative;
+  width: 14px;
+  height: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ring-wire {
+  width: 11px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2.3px solid #cfcbc4;
+  border-bottom-color: #7d7973;
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.7),
+    0 3px 5px rgba(0, 0, 0, 0.45);
+  background: transparent;
+  z-index: 2;
+}
+
+.ring-hole {
+  position: absolute;
+  bottom: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #232020;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+/* Layered Paper Stack Depth */
+.calendar-stack-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: #dedad3;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.edge-1 {
+  transform: translate(2px, 4px);
+  background: #e5e1da;
+  z-index: 1;
+}
+
+.edge-2 {
+  transform: translate(4px, 8px);
+  background: #d8d3cb;
+  z-index: 0;
+}
+
+.edge-3 {
+  transform: translate(6px, 12px);
+  background: #c8c3ba;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65);
+  z-index: -1;
+}
+
+/* Paper Page Styling */
+.calendar-page {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(178deg, #faf8f5 0%, #f1eee9 68%, #e8e4dc 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.06),
+    0 12px 28px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  padding: 0 1.85rem;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.calendar-page-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: radial-gradient(#000 0.6px, transparent 0.6px);
+  background-size: 12px 12px;
+  pointer-events: none;
+}
+
+.calendar-role-text {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #141212;
+  line-height: 1.1;
+  padding-top: 6px;
+}
+
+.calendar-page-counter {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #7c7770;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Physical 3D Flipping Page */
+.calendar-page-flip {
+  z-index: 12;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.calendar-page-front,
+.calendar-page-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.calendar-page-front {
+  background: linear-gradient(178deg, #faf8f5 0%, #f1eee9 68%, #e8e4dc 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 1.85rem;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+.calendar-page-back {
+  background: linear-gradient(180deg, #dcd7cf 0%, #cec8be 100%);
+  transform: rotateX(180deg);
+  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+.calendar-page-flip.is-flipping {
+  animation: pageFlipUp 0.62s cubic-bezier(0.36, 0.08, 0.24, 1) forwards;
+}
+
+@keyframes pageFlipUp {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: rotateX(95deg);
+    opacity: 0.96;
+  }
+  100% {
+    transform: rotateX(178deg) translateY(-6px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .calendar-desk {
+    height: 98px;
+  }
+  .calendar-page,
+  .calendar-page-front {
+    padding: 0 1.25rem;
+  }
+  .calendar-rings {
+    left: 10px;
+    right: 10px;
+  }
+}
