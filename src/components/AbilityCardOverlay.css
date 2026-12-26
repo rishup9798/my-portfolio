@@ -123,3 +123,6 @@
     display: none;
   }
 }
+
+.ability-skills { font-size: .66rem; color: var(--text-primary); margin-top: .25rem; max-width: 34ch; }
+.ability-identity { border-radius: 24px; }

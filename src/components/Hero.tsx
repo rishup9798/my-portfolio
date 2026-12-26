@@ -36,6 +36,7 @@ export function Hero({ onHireMe, onSeeWork, onOpenAbilityCard }: HeroProps) {
             <button type="button" className="btn-pill-dark" onClick={onSeeWork}>
               See my work
             </button>
+            <a className="btn-pill-dark" href="/Rishu-Resume.pdf" download="Rishu-Resume.pdf">Download resume</a>
           </div>
         </div>
 

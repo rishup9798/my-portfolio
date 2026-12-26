@@ -252,11 +252,9 @@
 @keyframes roomEnter {
   from {
     opacity: 0;
-    transform: scale(0.985);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -291,3 +289,28 @@
     padding: 5rem 1rem 3.5rem;
   }
 }
+
+.domain-room { overflow: clip; }
+.case-list { display: flex; flex-direction: column; gap: 3rem; margin-bottom: 4rem; }
+.case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: center; min-height: 600px; padding: 3.5rem; background: #1f1c1c; border: 1px solid #ffffff14; box-shadow: 0 -24px 50px #0008; }
+.case:nth-child(even) { background: #232020; }
+.case.is-flipped .case-text { order: 2; }
+.case-text, .case-visual { min-width: 0; opacity: 0; translate: 0 44px; transition: opacity .7s, translate .7s cubic-bezier(.22,1,.36,1); }
+.case-visual { transition-delay: .15s; position: relative; perspective: 1400px; }
+.case.is-in :is(.case-text, .case-visual) { opacity: 1; translate: 0 0; }
+.case-label { display: flex; align-items: center; gap: 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .14em; color: var(--text-secondary); }
+.case-label span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; font-size: 1.6rem; color: #fff; background: var(--room-accent); }
+.case h3 { font: 800 clamp(2rem, 3.6vw, 3.1rem)/1.08 var(--font-display); margin: 1.5rem 0 1rem; }
+.case p { color: var(--text-secondary); margin-bottom: 1rem; }
+.case .case-problem { font-size: .9rem; } .case-problem b { color: var(--text-primary); }
+.case-private { font-size: .85rem; color: var(--text-muted); }
+.case-browser { display: block; width: 100%; padding: 26px 8px 8px; border-radius: 16px; border: 1px solid #ffffff26; background: radial-gradient(circle at 16px 13px, #a2542c 4px, #0000 5px), radial-gradient(circle at 31px 13px, #c6a66a 4px, #0000 5px), radial-gradient(circle at 46px 13px, #768268 4px, #0000 5px), #100f0f; box-shadow: 0 34px 60px #000a; transform: rotateY(-7deg) rotateX(3deg); transition: transform .6s; }
+.is-flipped .case-browser { transform: rotateY(7deg) rotateX(3deg); }
+.case-browser:hover, .case-browser:focus-visible { transform: translateY(-8px); }
+.case-browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; }
+.case-phone { position: absolute; width: 25%; right: -3%; bottom: -12%; border: 6px solid #0d0c0c; outline: 1px solid #ffffff40; border-radius: 26px; box-shadow: 0 24px 44px #000c; transition: translate .5s; }
+.is-flipped .case-phone { right: auto; left: -3%; }
+.case-visual:hover .case-phone { translate: 0 -12px; }
+.back-doors-btn { position: fixed; left: 1.5rem; bottom: 1.5rem; z-index: 40; }
+@media (min-width: 901px) and (min-height: 820px) { .case { position: sticky; top: calc(84px + var(--i) * 16px); } }
+@media (max-width: 900px) { .case { grid-template-columns: minmax(0, 1fr); padding: 1.5rem; min-height: 0; gap: 2rem; } .case.is-flipped .case-text { order: 0; } .case-visual { padding-bottom: 1.5rem; } }

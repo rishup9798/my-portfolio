@@ -12,7 +12,7 @@ export function HangingPullCord({ lampOn, onToggleLamp }: HangingPullCordProps) 
   const handlePull = () => {
     setPulled(true);
     onToggleLamp();
-    window.setTimeout(() => setPulled(false), 380);
+    window.setTimeout(() => setPulled(false), 1600);
   };
 
   return (
@@ -20,8 +20,8 @@ export function HangingPullCord({ lampOn, onToggleLamp }: HangingPullCordProps) 
       type="button"
       className={`pull-cord-anchor ${pulled ? 'is-pulled' : ''} ${lampOn ? 'is-lit' : ''}`}
       onClick={handlePull}
-      aria-label={lampOn ? 'Dim studio ambient light' : 'Warm studio ambient light'}
-      title={lampOn ? 'Dim ambient light' : 'Warm ambient light'}
+      aria-label={lampOn ? 'Switch to dark theme' : 'Switch to light theme'}
+      title={lampOn ? 'Dark theme' : 'Light theme'}
     >
       <span className="pull-cord-line" aria-hidden="true" />
       <span className="pull-cord-collar" aria-hidden="true" />

@@ -9,6 +9,12 @@ interface ArchitecturalDoorProps {
   onOpen: (domainId: DomainRoomData['id']) => void;
 }
 
+const DOOR_INFO = {
+  'ai-ml': ['AI & Machine Learning', 'From raw data to explained predictions', ['Data checks and preprocessing', 'Model training and evaluation', 'SHAP explainability', 'Computer vision with OpenCV']],
+  'genai-software': ['Generative AI & Software', 'LLM features inside working products', ['Multi-agent workflows with CrewAI', 'Tool calling over MCP', 'Structured outputs', 'FastAPI and React applications']],
+  'cloud-devops': ['Cloud & DevOps', 'Ship it, watch it, recover it', ['Terraform on Azure', 'Kubernetes and Helm', 'GitHub Actions pipelines', 'Prometheus and Grafana']],
+} as const;
+
 export function ArchitecturalDoor({
   domain,
   isOpening,
@@ -81,6 +87,11 @@ export function ArchitecturalDoor({
           Click to enter
         </span>
       </button>
+      <div className="door-info">
+        <h3>{DOOR_INFO[domain.id][0]}</h3>
+        <p>{DOOR_INFO[domain.id][1]}</p>
+        <ul>{DOOR_INFO[domain.id][2].map((item) => <li key={item}>{item}</li>)}</ul>
+      </div>
     </div>
   );
 }

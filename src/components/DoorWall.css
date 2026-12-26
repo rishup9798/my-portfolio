@@ -85,3 +85,9 @@
     display: none;
   }
 }
+
+.door-wall-scene { overflow: hidden; }
+.door-corridor { transition: transform .85s cubic-bezier(.6,0,.9,.6), opacity .85s ease-in; }
+.door-corridor.is-zooming { transform: scale(3.4); opacity: 0; }
+.top-nav-wrap, .pull-cord-anchor, .hero-section, .door-wall-header { transition: opacity .5s; }
+html[data-opening] :is(.top-nav-wrap, .pull-cord-anchor, .hero-section, .door-wall-header, #story, #contact, footer) { opacity: .04; }

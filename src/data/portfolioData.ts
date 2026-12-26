@@ -12,6 +12,7 @@ export interface ProjectItem {
   image: string;
   githubUrl: string;
   liveUrl?: string;
+  mobileImage?: string;
 }
 
 export interface DomainRoomData {
@@ -93,8 +94,9 @@ export const DOMAINS: DomainRoomData[] = [
         architecture:
           'Modular Python ML pipeline separating ingestion, split-safe transformers, model registry, SHAP explainer, and interactive web studio.',
         techStack: ['Python', 'Scikit-learn', 'XGBoost', 'LightGBM', 'CatBoost', 'SHAP', 'Pandas', 'NumPy'],
-        image: '/images/projects/model-forge.png',
+        image: '/images/projects/model-forge.svg',
         githubUrl: 'https://github.com/rishup9798/model-forge',
+        liveUrl: 'https://model-forge-1.vercel.app/',
       },
       {
         id: 'drowsiness-detector',
@@ -117,30 +119,22 @@ export const DOMAINS: DomainRoomData[] = [
         architecture:
           'OpenCV frame capture -> dlib 68-landmark predictor -> EAR & pose geometry engine -> temporal PERCLOS state machine -> multi-channel alert dispatcher.',
         techStack: ['Python', 'OpenCV', 'dlib', 'NumPy', 'Twilio', 'Pygame'],
-        image: '/images/projects/drowsiness-detector.png',
+        image: '/images/projects/drowsiness-detector.svg',
         githubUrl: 'https://github.com/rishup9798/drowsiness_detector',
       },
       {
         id: 'ai-job-predictor',
         title: 'AI Job Predictor',
-        category: 'PREDICTIVE ANALYTICS & WEB APP',
-        shortDesc:
-          'Predictive career-role and job-market matching application built with Next.js and machine learning feature pipelines to map candidate skills to target roles.',
-        overview:
-          'An interactive predictive analytics web app that evaluates candidate skill profiles and recommends high-fit career trajectories.',
+        category: 'CAREER MATCHING WEB APP',
+        shortDesc: 'A Next.js web app that scores your skills against job roles and ranks the closest matches.',
+        overview: 'An interactive web app that compares a skill profile with a list of job roles.',
         problem:
           'Students and early-career engineers struggle to translate diverse technical skills into clear, data-backed role targets.',
-        solution:
-          'Structured skill-vector scoring and predictive modeling wrapped in a fast, responsive Next.js interface.',
-        features: [
-          'Interactive skill and background assessment flow',
-          'Predictive role matching and readiness indicators',
-          'Clean Next.js App Router architecture',
-        ],
-        architecture:
-          'Next.js frontend client -> structured feature normalization -> predictive role-scoring engine.',
-        techStack: ['Python', 'Machine Learning', 'Predictive Analytics', 'Next.js', 'TypeScript'],
-        image: '/images/projects/ai-job-predictor.png',
+        solution: 'Match scoring in the browser, with accounts and data in Supabase.',
+        features: ['Skill-based role match percentages', 'Role category filtering', 'Skills chart and sign-in'],
+        architecture: 'Next.js client -> match scoring -> Supabase.',
+        techStack: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Recharts'],
+        image: '/images/projects/ai-job-predictor.svg',
         githubUrl: 'https://github.com/rishup9798/ai-job-predictor',
       },
     ],
@@ -171,25 +165,19 @@ export const DOMAINS: DomainRoomData[] = [
       {
         id: 'shopmind-ai',
         title: 'ShopMind AI',
-        category: 'AGENTIC COMMERCE PLATFORM',
-        shortDesc:
-          'Multi-agent AI shopping assistant and product intelligence platform combining LLM agent orchestration, FastAPI backend, and a modern React interface.',
-        overview:
-          'ShopMind AI is an agentic commerce assistant that reasons across user intent, product constraints, and comparisons to deliver curated shopping intelligence.',
+        category: 'MULTI-AGENT RETAIL DEMO',
+        shortDesc: 'A storefront and admin console where six AI agents make suggestions that a person approves. Payments are simulated.',
+        overview: 'A demonstration retail system with a customer storefront and an admin console.',
         problem:
           'Traditional e-commerce search forces shoppers to manually filter dozens of tabs and compare conflicting specs.',
-        solution:
-          'Orchestrates specialized AI agents behind a FastAPI service and React/TypeScript frontend to synthesize recommendations, compare trade-offs, and guide purchasing decisions.',
-        features: [
-          'Multi-agent reasoning for intent parsing and product comparison',
-          'FastAPI backend with structured REST APIs and container-ready setup',
-          'Responsive React & TypeScript storefront experience',
-        ],
-        architecture:
-          'React + TypeScript client -> FastAPI orchestration gateway -> Agentic LLM workflow & product intelligence layer.',
-        techStack: ['Python', 'FastAPI', 'Agentic AI', 'LangChain', 'React', 'TypeScript', 'PostgreSQL'],
-        image: '/images/projects/shopmind-ai.png',
+        solution: 'CrewAI agents behind a FastAPI service and a React front end. Without an API key they run in a labelled demo mode.',
+        features: ['Six agents for content, pricing, sentiment, competitors, marketing and inventory', 'Human approval before any record changes', 'Simulated checkout'],
+        architecture: 'React + TypeScript -> FastAPI -> CrewAI agents -> PostgreSQL.',
+        techStack: ['Python', 'CrewAI', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
+        image: '/images/projects/shopmind-ai.jpg',
+        mobileImage: '/images/projects/shopmind-mobile.jpg',
         githubUrl: 'https://github.com/rishup9798/ShopMind-AI',
+        liveUrl: 'https://shop-mind-ai-five.vercel.app/',
       },
       {
         id: 'swiggy-foodpilot',
@@ -208,10 +196,9 @@ export const DOMAINS: DomainRoomData[] = [
           'Context-aware address memory and curated shortlists',
           'End-to-end conversational checkout experience deployed live',
         ],
-        architecture:
-          'Conversational frontend -> LLM tool-use orchestrator -> Swiggy MCP server integration.',
-        techStack: ['Generative AI', 'LLMs', 'AI Agents', 'TypeScript', 'Next.js', 'REST APIs'],
-        image: '/images/projects/swiggy-foodpilot.png',
+        architecture: 'React frontend -> FastAPI -> Claude tool use -> Swiggy MCP; Supabase for sign-in.',
+        techStack: ['Python', 'FastAPI', 'Claude API', 'MCP', 'React', 'TypeScript', 'Supabase'],
+        image: '/images/projects/swiggy-foodpilot.svg',
         githubUrl: 'https://github.com/rishup9798/swiggy-foodpilot',
         liveUrl: 'https://swiggy-foodpilot.vercel.app/',
       },
@@ -235,8 +222,9 @@ export const DOMAINS: DomainRoomData[] = [
         architecture:
           'Streamlit UI -> LangChain prompt pipeline -> Gemini model -> Pydantic structured output validator.',
         techStack: ['Python', 'LangChain', 'LLMs', 'Structured Outputs', 'Prompt Engineering'],
-        image: '/images/projects/meeting-summarizer.png',
+        image: '/images/projects/meeting-summarizer.svg',
         githubUrl: 'https://github.com/rishup9798/MeetingSummarizer',
+        liveUrl: 'https://meetingnotescleaner.streamlit.app/',
       },
     ],
   },
@@ -283,8 +271,8 @@ export const DOMAINS: DomainRoomData[] = [
         architecture:
           'Kubernetes cluster workloads -> health & metric probes -> autonomous rollback controller -> Prometheus/Grafana & alert hooks.',
         techStack: ['Kubernetes', 'Docker', 'Prometheus', 'Grafana', 'Linux', 'Infrastructure Automation'],
-        image: '/images/projects/self-healing-k8s.png',
-        githubUrl: 'https://github.com/rishup9798',
+        image: '/images/projects/self-healing-k8s.svg',
+        githubUrl: '',
       },
       {
         id: 'aks-project',
@@ -307,7 +295,7 @@ export const DOMAINS: DomainRoomData[] = [
         architecture:
           'GitHub Actions CI/CD -> Container Registry -> Terraform-provisioned AKS -> Helm release -> Prometheus & Grafana.',
         techStack: ['Microsoft Azure', 'Kubernetes', 'Terraform', 'Helm', 'GitHub Actions', 'Prometheus', 'Grafana'],
-        image: '/images/projects/aks-project.png',
+        image: '/images/projects/aks-project.svg',
         githubUrl: 'https://github.com/rishup9798/aks-project',
       },
       {
@@ -320,17 +308,16 @@ export const DOMAINS: DomainRoomData[] = [
           'OpsHandoff gives DevOps and on-call engineering teams a structured workspace to hand off active tasks, unresolved incidents, and operational context between shifts.',
         problem:
           'Critical context gets lost across chat threads during shift transitions, leading to dropped follow-ups and slower incident resolution.',
-        solution:
-          'Provides a dedicated dashboard for shift tasks, carried-forward items, and incident logs with containerized deployment support.',
+        solution: 'A dashboard for shift handovers, carried-forward items and incidents, where the incoming engineer accepts each handover.',
         features: [
           'Live shift dashboard with task and status tracking',
           'Carried-forward item continuity across shift handoffs',
           'Dedicated incident tracking and resolution workflow',
         ],
-        architecture:
-          'React dashboard -> Node.js / REST API service -> PostgreSQL persistence -> Dockerized deployment.',
-        techStack: ['Docker', 'Docker Compose', 'CI/CD', 'React', 'Node.js', 'PostgreSQL'],
-        image: '/images/projects/opshandoff.png',
+        architecture: 'React -> Express REST API -> MongoDB.',
+        techStack: ['MongoDB', 'Express', 'React', 'Node.js', 'JWT'],
+        image: '/images/projects/opshandoff.jpg',
+        mobileImage: '/images/projects/opshandoff-mobile.jpg',
         githubUrl: 'https://github.com/rishup9798/OpsHandoff',
       },
     ],

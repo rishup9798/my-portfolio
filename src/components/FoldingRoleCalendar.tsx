@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ROLES } from '../data/portfolioData';
 import './FoldingRoleCalendar.css';
 
@@ -7,36 +7,24 @@ const RING_COUNT = 13;
 export function FoldingRoleCalendar() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flippingIndex, setFlippingIndex] = useState<number | null>(null);
-  const timerRef = useRef<number | null>(null);
-  const flipTimeoutRef = useRef<number | null>(null);
-
   const nextIndex = (currentIndex + 1) % ROLES.length;
+
+  const finishFlip = () => {
+    setCurrentIndex((prev) => (prev + 1) % ROLES.length);
+    setFlippingIndex(null);
+  };
 
   const triggerFlip = () => {
     if (flippingIndex !== null) return;
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      setCurrentIndex((prev) => (prev + 1) % ROLES.length);
-      return;
-    }
-
-    setFlippingIndex(currentIndex);
-    flipTimeoutRef.current = window.setTimeout(() => {
-      setCurrentIndex((prev) => (prev + 1) % ROLES.length);
-      setFlippingIndex(null);
-    }, 620);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finishFlip();
+    else setFlippingIndex(currentIndex);
   };
 
   useEffect(() => {
-    timerRef.current = window.setInterval(triggerFlip, 3400);
-    return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current);
-      if (flipTimeoutRef.current) window.clearTimeout(flipTimeoutRef.current);
-    };
-  });
+    if (flippingIndex !== null) return;
+    const timer = window.setTimeout(triggerFlip, 3400);
+    return () => window.clearTimeout(timer);
+  }, [currentIndex, flippingIndex]);
 
   const formatPageNum = (idx: number) =>
     `${String(idx + 1).padStart(2, '0')} / ${String(ROLES.length).padStart(2, '0')}`;
@@ -82,7 +70,7 @@ export function FoldingRoleCalendar() {
 
         {/* Flipping Top Page */}
         {flippingIndex !== null && (
-          <div className="calendar-page calendar-page-flip is-flipping" aria-hidden="true">
+          <div className="calendar-page calendar-page-flip is-flipping" aria-hidden="true" onAnimationEnd={finishFlip}>
             <div className="calendar-page-front">
               <div className="calendar-page-grain" />
               <div className="calendar-role-text">{ROLES[flippingIndex]}</div>

@@ -52,6 +52,7 @@ export function AbilityCardOverlay({ open, onClose }: AbilityCardOverlayProps) {
             <div className="ability-identity-sub">
               FULL-STACK &nbsp;|&nbsp; BACKEND &nbsp;|&nbsp; CLOUD &amp; DEVOPS
             </div>
+            <div className="ability-skills">Projects using: Python 5 · React 4 · FastAPI 3 · CrewAI 1 · Terraform 1</div>
           </div>
         </div>
 
