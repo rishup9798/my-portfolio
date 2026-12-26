@@ -52,19 +52,14 @@ export function InteractivePortrait({ onOpenAbilityCard }: InteractivePortraitPr
       <div
         ref={containerRef}
         className="portrait-container"
-        onMouseMove={(e) => updatePointer(e.clientX, e.clientY)}
-        onMouseEnter={(e) => updatePointer(e.clientX, e.clientY)}
-        onMouseLeave={() => {
-          targetRef.current.active = false;
+        onPointerMove={(e) => e.pointerType === 'mouse' && updatePointer(e.clientX, e.clientY)}
+        onPointerLeave={(e) => {
+          if (e.pointerType === 'mouse') targetRef.current.active = false;
         }}
-        onTouchStart={(e) => {
-          if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-        }}
-        onTouchMove={(e) => {
-          if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-        }}
-        onTouchEnd={() => {
-          targetRef.current.active = false;
+        onPointerUp={(e) => {
+          if (e.pointerType === 'mouse') return;
+          if (targetRef.current.active) targetRef.current.active = false;
+          else updatePointer(e.clientX, e.clientY);
         }}
       >
         <img
@@ -89,7 +84,6 @@ export function InteractivePortrait({ onOpenAbilityCard }: InteractivePortraitPr
             className="portrait-img portrait-maroon-img"
             draggable={false}
           />
-          <div className="portrait-maroon-tint" />
         </div>
 
         <div className="portrait-blend-mask" aria-hidden="true" />

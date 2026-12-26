@@ -284,3 +284,21 @@
     opacity: 0.95;
   }
 }
+
+.arch-door-button { width: 250px; height: 500px; transition: opacity .45s; }
+.door-outer-frame { border: 5px solid #3b3535; border-bottom: 0; }
+.arch-door-button::after { content: ''; position: absolute; left: -5px; right: -5px; bottom: 0; height: 24px; z-index: 3; pointer-events: none; background: linear-gradient(90deg, #3d3737 0 18px, transparent 18px calc(100% - 18px), #3d3737 calc(100% - 18px)); }
+.door-hover-pill { left: 50%; top: 56%; translate: -50% 0; }
+.door-info { position: absolute; top: 34%; left: calc(50% + 160px); width: 310px; z-index: 30; pointer-events: none; opacity: 0; translate: -16px 0; transition: opacity .4s, translate .4s; }
+.arch-door-slot:last-child .door-info { left: auto; right: calc(50% + 160px); }
+.door-info h3 { font: 800 1.65rem/1.2 var(--font-display); }
+.door-info p { font-size: .8rem; color: var(--text-secondary); margin: .35rem 0 1rem; }
+.door-info ul { list-style: none; } .door-info li { margin-bottom: .45rem; font-size: .92rem; } .door-info li::before { content: '✓'; color: var(--gold); margin-right: .6rem; }
+.arch-door-slot:is(:hover, :focus-within) .door-info { opacity: 1; translate: 0 0; }
+@media (min-width: 901px) { .doors-row:has(.arch-door-button:is(:hover, :focus-visible)) .arch-door-slot:not(:hover, :focus-within) .arch-door-button { opacity: .1; } }
+.arch-door-slot.is-opening .door-info { opacity: 0; }
+@media (max-width: 900px) {
+  .arch-door-slot { flex-direction: column; align-items: center; }
+  .arch-door-button { width: 225px; height: 420px; }
+  .door-info, .arch-door-slot:last-child .door-info { position: static; opacity: 1; translate: 0 0; width: min(300px, 86vw); margin-top: 1.25rem; }
+}

@@ -44,6 +44,7 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
           </button>
 
           <div className="project-detail-links">
+            {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
@@ -53,6 +54,7 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
               <Github size={15} />
               <span>GitHub</span>
             </a>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

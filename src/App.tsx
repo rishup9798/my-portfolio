@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { DOMAINS, type DomainRoomData, type ProjectItem } from './data/portfolioData';
+import { Intro } from './components/Intro';
 import { Navigation } from './components/Navigation';
 import { HangingPullCord } from './components/HangingPullCord';
 import { Hero } from './components/Hero';
@@ -13,7 +14,18 @@ import { AbilityCardOverlay } from './components/AbilityCardOverlay';
 import { CookieConsent } from './components/CookieConsent';
 
 export function App() {
-  const [lampOn, setLampOn] = useState(false);
+  const [lampOn, setLampOn] = useState(() => {
+    try { return localStorage.getItem('rishu_theme') === 'light'; } catch { return false; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = lampOn ? 'light' : 'dark';
+    try {
+      // saved only if the visitor allowed preferences in the cookie banner
+      if (/allow|accept|grant/i.test(localStorage.getItem('rishu_portfolio_consent') ?? '')) {
+        localStorage.setItem('rishu_theme', lampOn ? 'light' : 'dark');
+      }
+    } catch { /* storage unavailable */ }
+  }, [lampOn]);
   const [abilityOpen, setAbilityOpen] = useState(false);
   const [openingDomainId, setOpeningDomainId] = useState<DomainRoomData['id'] | null>(null);
   const [activeDomainId, setActiveDomainId] = useState<DomainRoomData['id'] | null>(null);
@@ -74,8 +86,8 @@ export function App() {
       setActiveDomainId(domainId);
       setOpeningDomainId(null);
       setActiveSection(domainId);
-      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
-    }, 620);
+      document.getElementById('work')?.scrollIntoView();
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700);
   };
 
   const handleSelectDomainFromNav = (domainId: DomainRoomData['id']) => {
@@ -113,13 +125,9 @@ export function App() {
   return (
     <div
       className="app-shell"
-      style={{
-        transition: 'background-color 0.6s ease',
-        boxShadow: lampOn
-          ? 'inset 0 0 220px rgba(198, 166, 106, 0.14)'
-          : 'none',
-      }}
     >
+      <Intro />
+
       <Navigation
         activeSection={activeSection}
         onNavigateSection={scrollToId}

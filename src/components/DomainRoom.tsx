@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { DomainRoomData, ProjectItem } from '../data/portfolioData';
 import { GlassSkillPanel } from './GlassSkillPanel';
@@ -15,6 +16,17 @@ export function DomainRoom({
   onBackToDoors,
   onSelectProject,
 }: DomainRoomProps) {
+  const list = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('is-in')),
+      { threshold: 0.15 },
+    );
+    list.current?.querySelectorAll('.case').forEach((el) => seen.observe(el));
+    return () => seen.disconnect();
+  }, [domain.id]);
+
   return (
     <div
       className="domain-room"
@@ -44,18 +56,13 @@ export function DomainRoom({
           <p className="room-description">{domain.description}</p>
         </header>
 
-        <GlassSkillPanel skills={domain.skills} />
-
-        <div className="room-projects-list">
+        <div className="case-list" ref={list}>
           {domain.projects.map((project, idx) => (
-            <ProjectDisplay
-              key={project.id}
-              project={project}
-              index={idx}
-              onSelect={onSelectProject}
-            />
+            <ProjectDisplay key={project.id} project={project} index={idx} onSelect={onSelectProject} />
           ))}
         </div>
+
+        <GlassSkillPanel skills={domain.skills} />
       </div>
     </div>
   );

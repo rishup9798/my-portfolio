@@ -82,3 +82,7 @@
     display: none;
   }
 }
+
+.pull-cord-anchor.is-pulled { animation: cordSwing 1.6s ease-out; transform: none; }
+@keyframes cordSwing { 8% { transform: translateY(14px) rotate(9deg); } 28% { transform: rotate(-7deg); } 48% { transform: rotate(4.5deg); } 68% { transform: rotate(-2.5deg); } 85% { transform: rotate(1deg); } }
+@media (max-width: 640px) { .pull-cord-anchor { display: flex; right: 0; } .pull-cord-line { height: 62px; } .top-nav { padding-right: 34px; } }

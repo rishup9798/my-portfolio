@@ -213,3 +213,5 @@
     right: 10px;
   }
 }
+
+.calendar-page.calendar-page-flip { overflow: visible; }
