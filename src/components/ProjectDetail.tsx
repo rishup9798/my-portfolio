@@ -78,9 +78,11 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
             <p className="project-detail-overview">{project.overview}</p>
           </header>
 
-          <div className="project-detail-hero-img">
-            <img src={project.image} alt={project.title} />
-          </div>
+          {project.image && (
+            <div className="project-detail-hero-img">
+              <img src={project.image} alt={project.title} />
+            </div>
+          )}
 
           <div className="project-detail-grid">
             <div className="detail-block">

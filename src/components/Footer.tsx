@@ -21,10 +21,10 @@ export function Footer({
             <h3 className="footer-col-title">WORK</h3>
             <div className="footer-links-grid">
               <button type="button" onClick={() => onSelectDomain('ai-ml')}>
-                AI &amp; Machine Learning
+                AI, ML &amp; Generative AI
               </button>
               <button type="button" onClick={() => onSelectDomain('genai-software')}>
-                Generative AI &amp; Software
+                Full-Stack &amp; Backend
               </button>
               <button type="button" onClick={() => onSelectDomain('cloud-devops')}>
                 Cloud &amp; DevOps
