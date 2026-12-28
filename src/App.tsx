@@ -8,6 +8,7 @@ import { DoorWall } from './components/DoorWall';
 import { DomainRoom } from './components/DomainRoom';
 import { ProjectDetail } from './components/ProjectDetail';
 import { StoryTimeline } from './components/StoryTimeline';
+import { Certifications } from './components/Certifications';
 import { ContactFlow } from './components/ContactFlow';
 import { Footer } from './components/Footer';
 import { AbilityCardOverlay } from './components/AbilityCardOverlay';
@@ -162,6 +163,7 @@ export function App() {
         </section>
 
         <StoryTimeline />
+        <Certifications />
 
         <ContactFlow
           flowOpen={contactFlowOpen}

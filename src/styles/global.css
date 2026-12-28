@@ -195,5 +195,7 @@ html[data-theme='light'] :is(.door-wall-scene, .domain-room, .project-detail-ove
 html[data-theme='light'] :is(.door-wall-scene, .domain-room, .project-detail-overlay, .ability-overlay, footer) :is(.glass-panel, .btn-pill-dark) { background: rgba(31,27,28,.72); }
 html[data-theme='light'] .story-section { background: var(--background-secondary); }
 html[data-theme='light'] .story-progress-track { background: var(--border-visible); }
+html[data-opening] #story, html[data-opening] #certifications { opacity: .04; }
 html[data-theme='light'][data-opening] body { background: #0c0a0a; }
 .top-nav-wrap { background: color-mix(in srgb, var(--background) 94%, transparent); }
+@media (min-width: 641px) { .nav-time-pill { margin-right: 56px; } }

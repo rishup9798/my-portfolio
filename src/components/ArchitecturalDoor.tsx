@@ -10,9 +10,9 @@ interface ArchitecturalDoorProps {
 }
 
 const DOOR_INFO = {
-  'ai-ml': ['AI & Machine Learning', 'From raw data to explained predictions', ['Data checks and preprocessing', 'Model training and evaluation', 'SHAP explainability', 'Computer vision with OpenCV']],
-  'genai-software': ['Generative AI & Software', 'LLM features inside working products', ['Multi-agent workflows with CrewAI', 'Tool calling over MCP', 'Structured outputs', 'FastAPI and React applications']],
-  'cloud-devops': ['Cloud & DevOps', 'Ship it, watch it, recover it', ['Terraform on Azure', 'Kubernetes and Helm', 'GitHub Actions pipelines', 'Prometheus and Grafana']],
+  'ai-ml': ['AI / ML & Generative AI', 'Models and agents inside real products', ['Model Forge', 'Swiggy FoodPilot', 'ShopMind AI']],
+  'genai-software': ['Full-Stack & Backend', 'APIs, data and real-time interfaces', ['DhabaQueue', 'OpsHandoff', 'VEXA']],
+  'cloud-devops': ['Cloud & DevOps', 'Ship it and keep it running', ['AKS Production-Grade Project', 'Azure Cloud Meal Planner']],
 } as const;
 
 export function ArchitecturalDoor({

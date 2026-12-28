@@ -69,14 +69,14 @@ export function Navigation({
             className={`nav-item ${activeSection === 'ai-ml' ? 'is-active' : ''}`}
             onClick={() => onSelectDomain('ai-ml')}
           >
-            AI &amp; Machine Learning
+            AI, ML &amp; Generative AI
           </button>
           <button
             type="button"
             className={`nav-item ${activeSection === 'genai-software' ? 'is-active' : ''}`}
             onClick={() => onSelectDomain('genai-software')}
           >
-            Generative AI &amp; Software
+            Full-Stack &amp; Backend
           </button>
           <button
             type="button"
@@ -115,10 +115,10 @@ export function Navigation({
             Home
           </button>
           <button type="button" onClick={() => handleLinkClick(() => onSelectDomain('ai-ml'))}>
-            AI &amp; Machine Learning
+            AI, ML &amp; Generative AI
           </button>
           <button type="button" onClick={() => handleLinkClick(() => onSelectDomain('genai-software'))}>
-            Generative AI &amp; Software
+            Full-Stack &amp; Backend
           </button>
           <button type="button" onClick={() => handleLinkClick(() => onSelectDomain('cloud-devops'))}>
             Cloud &amp; DevOps

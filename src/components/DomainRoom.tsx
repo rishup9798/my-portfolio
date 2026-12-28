@@ -24,7 +24,21 @@ export function DomainRoom({
       { threshold: 0.15 },
     );
     list.current?.querySelectorAll('.case').forEach((el) => seen.observe(el));
-    return () => seen.disconnect();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => seen.disconnect();
+
+    let frame = 0;
+    const drift = () => {
+      frame = 0;
+      list.current?.querySelectorAll<HTMLElement>('.case-visual').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const from = Math.max(-1, Math.min(1, (r.top + r.height / 2) / window.innerHeight - 0.5));
+        el.style.setProperty('--drift', `${from * 26}px`);
+      });
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(drift); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    drift();
+    return () => { seen.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); };
   }, [domain.id]);
 
   return (
